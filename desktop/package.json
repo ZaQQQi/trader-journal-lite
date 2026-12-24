@@ -76,13 +76,6 @@
       {
         "from": "vendor/public/app-icon.png",
         "to": "vendor/public/app-icon.png"
-      },
-      {
-        "from": "../scripts/observation-backup",
-        "to": "observation-backup",
-        "filter": [
-          "**/*"
-        ]
       }
     ],
     "asar": true,
@@ -95,7 +88,7 @@
           ]
         }
       ],
-      "icon": "build/icon.png"
+      "icon": "vendor/public/app-icon.png"
     },
     "nsis": {
       "oneClick": false,
