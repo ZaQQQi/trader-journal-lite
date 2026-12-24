@@ -37,7 +37,7 @@
     "vitest": "^3.2.7"
   },
   "build": {
-    "appId": "ru.traderjournal.desktop",
+    "appId": "ru.traderjournal.lite.desktop",
     "productName": "Trader Journal Lite",
     "copyright": "Copyright © 2026",
     "directories": {
@@ -103,7 +103,7 @@
       "allowElevation": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Trader Journal",
+      "shortcutName": "Trader Journal Lite",
       "installerLanguages": [
         "ru_RU",
         "en_US"

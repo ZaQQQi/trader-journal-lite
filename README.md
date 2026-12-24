@@ -30,8 +30,8 @@
 Требуется **Node.js 20+** и npm.
 
 ```powershell
-git clone <url-репозитория>
-cd TraderJournal-Lite
+git clone https://github.com/ZaQQQi/trader-journal-lite.git
+cd trader-journal-lite
 npm install
 npm run dev
 ```

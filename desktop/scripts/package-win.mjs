@@ -37,7 +37,7 @@ function cleanPackDirs({ fatal = true } = {}) {
 function removeOldInstallers() {
   if (!fs.existsSync(releaseDir)) return;
   for (const name of fs.readdirSync(releaseDir)) {
-    if (/^Trader Journal Setup .*\.exe(\.blockmap)?$/i.test(name)) {
+    if (/^Trader Journal(?: Lite)? Setup .*\.exe(\.blockmap)?$/i.test(name)) {
       const full = path.join(releaseDir, name);
       console.log(`[desktop:pack] removing old installer: ${name}`);
       try {
@@ -154,7 +154,7 @@ run('create Windows installer', 'npx', ['electron-builder', '--win', '--x64'], {
 
 const setups = fs
   .readdirSync(releaseDir)
-  .filter((name) => /^Trader Journal Setup .*\.exe$/i.test(name))
+  .filter((name) => /^Trader Journal(?: Lite)? Setup .*\.exe$/i.test(name))
   .map((name) => {
     const full = path.join(releaseDir, name);
     return { name, full, mtime: fs.statSync(full).mtimeMs };
