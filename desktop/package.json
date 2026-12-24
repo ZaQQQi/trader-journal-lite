@@ -1,0 +1,116 @@
+{
+  "name": "trader-journal-lite-desktop",
+  "description": "Trader Journal Lite — standalone desktop (Electron)",
+  "author": "Trader Journal",
+  "private": true,
+  "version": "1.0.0-lite",
+  "productName": "Trader Journal Lite",
+  "type": "module",
+  "main": "electron/main.mjs",
+  "scripts": {
+    "sync": "node scripts/sync-from-journal.mjs",
+    "patch-vendor": "node scripts/patch-vendor-desktop.mjs",
+    "migrate:dry-run": "node --import tsx scripts/migrate-from-journal.mjs",
+    "migrate:apply": "node --import tsx scripts/migrate-from-journal.mjs --apply",
+    "vendor:install": "npm install --prefix vendor",
+    "desktop": "electron .",
+    "desktop:dev": "node scripts/desktop-dev.mjs",
+    "desktop:build": "node scripts/ensure-vendor-deps.mjs && npm run build --prefix vendor",
+    "desktop:bundle": "node scripts/build-electron-main.mjs",
+    "deploy:installed": "node scripts/deploy-installed.mjs",
+    "rollback:installed": "node scripts/rollback-installed.mjs",
+    "desktop:prod": "node scripts/desktop-prod.mjs",
+    "desktop:pack": "node scripts/package-win.mjs",
+    "qa": "node --import tsx scripts/qa-automated.mjs",
+    "test": "vitest run",
+    "postinstall": "node -e \"console.log('Desktop ready: npm run desktop:pack for installer')\""
+  },
+  "dependencies": {
+    "classic-level": "^3.0.0",
+    "electron-updater": "6.8.12"
+  },
+  "devDependencies": {
+    "electron": "^35.7.5",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.25.9",
+    "tsx": "^4.20.5",
+    "vitest": "^3.2.7"
+  },
+  "build": {
+    "appId": "ru.traderjournal.desktop",
+    "productName": "Trader Journal Lite",
+    "copyright": "Copyright © 2026",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist-electron/**/*",
+      "package.json",
+      "node_modules/classic-level/**/*",
+      "node_modules/electron-updater/**/*",
+      "node_modules/builder-util-runtime/**/*",
+      "node_modules/lazy-val/**/*",
+      "node_modules/lodash.escaperegexp/**/*",
+      "node_modules/lodash.isequal/**/*",
+      "node_modules/fs-extra/**/*",
+      "node_modules/jsonfile/**/*",
+      "node_modules/universalify/**/*",
+      "node_modules/graceful-fs/**/*",
+      "node_modules/js-yaml/**/*",
+      "node_modules/argparse/**/*",
+      "node_modules/sax/**/*",
+      "node_modules/semver/**/*"
+    ],
+    "asarUnpack": [
+      "**/node_modules/classic-level/**"
+    ],
+    "extraResources": [
+      {
+        "from": "vendor/dist",
+        "to": "vendor/dist",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "vendor/public/app-icon.png",
+        "to": "vendor/public/app-icon.png"
+      },
+      {
+        "from": "../scripts/observation-backup",
+        "to": "observation-backup",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Trader Journal",
+      "installerLanguages": [
+        "ru_RU",
+        "en_US"
+      ]
+    },
+    "extraMetadata": {
+      "main": "dist-electron/main.cjs"
+    }
+  }
+}

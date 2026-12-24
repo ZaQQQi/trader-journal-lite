@@ -1,0 +1,86 @@
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+stats.html
+*.local
+
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+desktop.ini
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Local editor / agent caches (keep shared Cursor rules in git)
+.continue/
+.cursor/*
+!.cursor/rules/
+!.cursor/rules/**
+
+# Bundled personal seed must never ship in client/desktop builds
+src/whiteBirdSeed.json
+
+# Runtime journal data (keep examples only)
+data/*.json
+!data/*.example.json
+data/*.bak1
+data/*.bak2
+data/*.bak3
+data/profiles/
+data/notepad-files/
+data/trade-attachments/
+
+# Local check screenshots / agent scratch (never commit)
+tmp/
+test-results/
+playwright-report/
+e2e/.runtime.json
+blob-report/
+
+data/*.enc.json
+data/telegram-bots.json
+data/price-alerts.json
+data/whale-telegram.json
+data/journal-telegram-digest.json
+price-alerts.json
+whale-telegram.json
+journal-telegram-digest.json
+
+# Secrets / tokens under data/ (never commit)
+data/.*
+!data/.gitkeep
+data/.secret-key
+data/.secret-key*
+data/.api-token
+data/.api-token*
+
+# Desktop (Electron) — generated / bundled
+desktop/main.cjs
+desktop/vendor/
+desktop/vendor/dist/
+desktop/node_modules/
+desktop/dist-electron/
+desktop/release/
+desktop/release-resources-sim/
+desktop/build/
+
+# Theme gold-dark local scratch
+.theme-screenshots/
+.tj-dev-data/
+

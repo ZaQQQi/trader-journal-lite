@@ -1,0 +1,6 @@
+dist
+node_modules
+data
+*.local
+.env*
+package-lock.json

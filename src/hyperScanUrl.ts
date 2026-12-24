@@ -1,0 +1,1 @@
+export const HYPERSCAN_URL = 'https://hyperscan.online/';
