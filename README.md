@@ -76,6 +76,9 @@ npm run desktop:pack --prefix desktop
 ### Мультиграфики (сетка 1–2 в Lite, 4–10 в Pro)
 ![Trader Journal Lite — MultiCharts](docs/screenshots/multicharts.png)
 
+### Превью Pro: Мультиграфики (сетка на 10 графиков)
+![Trader Journal Pro Preview — MultiCharts 10](docs/screenshots/multicharts-pro.png)
+
 ### Превью Pro: MonitorDash (аналитика кошелька Hyperliquid)
 ![Trader Journal Pro Preview — MonitorDash](docs/screenshots/pro-preview.png)
 
