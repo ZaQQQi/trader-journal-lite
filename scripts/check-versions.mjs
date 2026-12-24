@@ -5,7 +5,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { execFileSync } from 'node:child_process';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -62,37 +61,9 @@ for (const locale of ['src/i18n/locales/ru.ts', 'src/i18n/locales/en.ts']) {
   }
 }
 
-// No leftover Pro-line app versions (3.x) outside CHANGELOG / lockfiles — only when git repo present.
-const gitDir = path.join(root, '.git');
-if (fs.existsSync(gitDir)) {
-  let grepOut = '';
-  try {
-    grepOut = execFileSync(
-      'git',
-      [
-        'grep',
-        '-nE',
-        String.raw`3\.[0-9]+\.[0-9]+`,
-        '--',
-        '.',
-        ':!CHANGELOG.md',
-        ':!*lock*',
-        ':!node_modules',
-        ':!desktop/node_modules',
-        ':!desktop/vendor',
-      ],
-      { cwd: root, encoding: 'utf8' },
-    );
-  } catch (err) {
-    if (err && typeof err === 'object' && 'status' in err && err.status === 1) {
-      grepOut = '';
-    } else {
-      throw err;
-    }
-  }
-  if (grepOut.trim()) {
-    fail(`found leftover 3.x version literals outside CHANGELOG/locks:\n${grepOut}`);
-  }
-}
+// Lite (1.0.0-lite): the old Pro-line "leftover 3.x literal" git grep is intentionally
+// removed. It matched dependency versions in package.json, test fixtures, comments and
+// helper scripts, which are not app versions. App version consistency is covered by the
+// checks above (root/desktop/vendor package.json, appMeta, index.html, repack, locales).
 
 console.log(`[check:versions] ok — app version ${expected}`);
