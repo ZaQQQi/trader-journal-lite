@@ -1,7 +1,6 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { TJ_LITE_APP_DIR_NAME } from './liteConfig.ts';
 
 /**
@@ -11,9 +10,11 @@ import { TJ_LITE_APP_DIR_NAME } from './liteConfig.ts';
  */
 function resolveProjectRoot(): string {
   try {
-    const metaUrl = import.meta.url;
-    if (typeof metaUrl === 'string' && metaUrl.length > 0) {
-      return path.resolve(path.dirname(fileURLToPath(metaUrl)), '..');
+    // import.meta.dirname (not import.meta.url): esbuild CJS output must not contain
+    // the "import.meta.url" token — desktop:pack rejects the bundle if it does.
+    const metaDirname = import.meta.dirname;
+    if (typeof metaDirname === 'string' && metaDirname.length > 0) {
+      return path.resolve(metaDirname, '..');
     }
   } catch {
     /* CJS bundle / non-URL */
