@@ -67,14 +67,17 @@ npm run desktop:pack --prefix desktop
 
 ## Скриншоты
 
-Каталог [docs/screenshots/](docs/screenshots/) — сюда добавим 3–4 скрина перед релизом на GitHub. План:
+### Дашборд Lite (демо-данные)
+![Trader Journal Lite — Dashboard](docs/screenshots/dashboard.png)
 
-| Файл | Содержание |
-|------|------------|
-| `dashboard.png` | Дашборд Lite |
-| `journal.png` | Журнал с демо-сделками |
-| `multicharts.png` | Мультиграфики 1–2 |
-| `pro-gate.png` | Заглушка Pro (по желанию) |
+### Журнал сделок
+![Trader Journal Lite — Trade Journal](docs/screenshots/journal.png)
+
+### Мультиграфики (сетка 1–2 в Lite, 4–10 в Pro)
+![Trader Journal Lite — MultiCharts](docs/screenshots/multicharts.png)
+
+### Превью Pro: MonitorDash (аналитика кошелька Hyperliquid)
+![Trader Journal Pro Preview — MonitorDash](docs/screenshots/pro-preview.png)
 
 ## Структура и изоляция
 
